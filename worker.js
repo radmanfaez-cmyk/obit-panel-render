@@ -370,7 +370,7 @@ export default {
                     }
                     if (html) {
                         html = html.replace(/__CURRENT_VERSION__/g, CURRENT_VERSION);
-                        html = html.replace("__HAS_DB_WARNING__", env.IOT_DB !== undefined ? "" : '<div class="mb-5 p-4 rounded-2xl flex items-start gap-3" style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);"><span style="color:#f87171;">⚠️</span><span class="text-sm" style="color:#fca5a5;">Database not connected. Settings won\'t be saved.</span></div>');
+                        html = html.replace("__HAS_DB_WARNING__", env.IOT_DB ? "" : '<div class="mb-5 p-4 rounded-2xl flex items-start gap-3" style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);"><span style="color:#f87171;">⚠️</span><span class="text-sm" style="color:#fca5a5;">Database not connected. Settings won\'t be saved.</span></div>');
                         return new Response(html, { headers: { "Content-Type": "text/html;charset=utf-8" } });
                     }
                     return new Response("Failed to load dashboard", { status: 502 });
